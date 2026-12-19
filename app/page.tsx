@@ -3,7 +3,7 @@ import { StoneHouseScrollHero } from "@/components/ui/stone-house-scroll-hero";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { AmbivioMark } from "@/components/brand/ambivio-mark";
-import { DeferredPricing, InspirationGallery, LandingNavigation } from "@/components/landing/landing-interactions";
+import { DeferredPricing, InspirationGallery } from "@/components/landing/landing-interactions";
 import { LandingFaq } from "@/components/landing/landing-faq";
 import PricingSection3 from "@/components/ui/pricing-section-3";
 import { CREDIT_PACKAGES } from "@/lib/stripe";
@@ -20,7 +20,6 @@ export default function HomePage() {
   <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:p-4">Saltar al contenido</a>
   <header className="landing-header landing-container flex flex-wrap items-center justify-between gap-5 py-6">
     <Link href="/" aria-label="Ambivio, inicio"><AmbivioMark /></Link>
-    <div className="order-3 flex w-full justify-center lg:order-none lg:w-auto"><LandingNavigation /></div>
     <Link href="/login" className="landing-button">Descubrir Ambivio <ArrowUpRight size={16} aria-hidden="true" /></Link>
   </header>
   <main id="contenido">
