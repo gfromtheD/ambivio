@@ -54,3 +54,6 @@ La galería se convierte en «Del espacio a la propuesta», con Organiza, Explor
 ## Ritmo y continuidad de la landing
 
 Se unifican anchos y márgenes con landing-container y tokens de sección (64–112 px) e interior (32–56 px), eliminando paddings acumulados de galería, precios y FAQ. Precios entra con stagger de 60 ms en lugar de 400 ms. Las animaciones de imágenes y el revelado progresivo de beneficios se conservan. Los CTA generales comparten altura y contorno de píldora; los CTA de precios mantienen cristal líquido con altura equivalente. El cierre y footer comparten superficie oscura, retícula y un único divisor. El footer ocupa todo el ancho y adapta sus columnas a móvil. Navegación en el mismo orden que las secciones.
+
+## Portada de vídeo
+El componente components/ui/stone-house-scroll-hero.tsx sustituye la fotografía de portada. La posición de scroll controla el vídeo local de public/videos a 24 fotogramas por segundo. El montaje incorpora fotogramas extra en las escaleras y en el ventanal. Se mantienen los enlaces #producto e #inspiracion. La escena no incluye sonido, botones propios ni una sección de residencia. Con movimiento reducido se muestra el fotograma final. El vídeo es ilustrativo.

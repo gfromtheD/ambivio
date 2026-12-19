@@ -1,0 +1,206 @@
+.landing:has(.stone-house) {
+  position: relative;
+}
+.landing:has(.stone-house) .landing-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  color: #161812;
+}
+.stone-house {
+  --edge: clamp(22px, 5.2vw, 104px);
+  --fw: max(100vw, 177.778svh);
+  --fh: max(100svh, 56.25vw);
+  position: relative;
+  height: 780svh;
+  color: #fffaf2;
+}
+.sh-frame {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #182017 url("/videos/first.webp") center/cover no-repeat;
+}
+.sh-film,
+.sh-exposure,
+.sh-handover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.sh-film {
+  transform-origin: 56% 46%;
+}
+.sh-exposure {
+  background: #0c0b09;
+  opacity: var(--shade, 0);
+}
+.sh-handover {
+  top: auto;
+  height: 45%;
+  background: linear-gradient(transparent, var(--background) 99%);
+  opacity: var(--join, 0);
+}
+.stone-house [data-beat] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  line-height: 1.04;
+}
+.stone-house .sh-first {
+  left: var(--edge);
+  bottom: 9svh;
+  opacity: 1;
+  font:
+    500 clamp(54px, 6.1vw, 112px)/1.01 var(--font-chillax),
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.sh-mask {
+  display: block;
+  overflow: clip;
+  padding: 0.11em 0.13em 0.2em;
+  margin: -0.11em -0.13em -0.2em;
+}
+.sh-mask > span {
+  display: block;
+}
+.stone-house small {
+  display: block;
+  letter-spacing: 0.15em;
+  font-size: clamp(11px, 0.82vw, 15px);
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.sh-step {
+  right: var(--edge);
+  top: 26%;
+  width: 32vw;
+}
+.sh-step p {
+  font-size: clamp(24px, 2.4vw, 47px);
+  letter-spacing: -0.025em;
+  margin-top: 16px;
+  line-height: 1.14;
+}
+.sh-roof {
+  left: 50%;
+  translate: -50% 0;
+  top: 6%;
+  text-align: center;
+}
+.sh-word {
+  left: calc((100vw - var(--fw)) / 2 + var(--pane) * var(--fw));
+  top: max(40px, calc((100svh - var(--fh)) / 2 + 0.165 * var(--fh)));
+  color: #191b16;
+}
+.sh-word strong {
+  font-weight: 450;
+  letter-spacing: 0.015em;
+  font-size: min(3.2vw, 72px);
+  text-transform: uppercase;
+}
+.sh-word small {
+  margin-top: 12px;
+}
+.sh-w0 {
+  --pane: 0.25;
+}
+.sh-w1 {
+  --pane: 0.525;
+}
+.sh-w2 {
+  --pane: 0.794;
+}
+.sh-pool {
+  left: var(--edge);
+  bottom: 8%;
+}
+.sh-pool p {
+  font:
+    400 clamp(44px, 5.4vw, 104px)/1.02 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin-top: 18px;
+}
+.stone-house + #inspiracion {
+  padding-top: clamp(52px, 8svh, 104px);
+}
+@media (max-aspect-ratio: 4/3), (max-width: 767px) {
+  .sh-word {
+    left: var(--edge);
+    top: auto;
+    color: inherit;
+  }
+  .sh-word strong {
+    font-size: clamp(32px, 8vw, 56px);
+  }
+  .sh-w2 {
+    bottom: 11svh;
+  }
+  .sh-w1 {
+    bottom: calc(11svh + 15svh);
+  }
+  .sh-w0 {
+    bottom: 41svh;
+  }
+}
+@media (max-width: 767px) {
+  .stone-house {
+    height: 620svh;
+  }
+  .stone-house .sh-first {
+    font-size: clamp(32px, 10.4vw, 64px);
+  }
+  .sh-first,
+  .sh-step,
+  .sh-pool,
+  .sh-roof {
+    top: auto;
+    bottom: 11svh;
+    left: var(--edge);
+    right: var(--edge);
+    width: auto;
+    translate: none;
+    text-align: left;
+  }
+  .sh-pool p {
+    font-size: clamp(32px, 9vw, 54px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stone-house {
+    height: 100svh;
+  }
+  .sh-frame {
+    background-image: url("/videos/poster.webp");
+  }
+  .sh-film,
+  .stone-house [data-beat]:not(.sh-first) {
+    display: none;
+  }
+  .sh-exposure {
+    opacity: 0.15;
+  }
+}
+.sh-static {
+  height: 100svh;
+}
+.sh-static .sh-film,
+.sh-static [data-beat]:not(.sh-first) {
+  display: none;
+}
+.sh-static .sh-first {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+.sh-static .sh-mask > span {
+  transform: none !important;
+}

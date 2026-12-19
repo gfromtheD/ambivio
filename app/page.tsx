@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { StoneHouseScrollHero } from "@/components/ui/stone-house-scroll-hero";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { AmbivioMark } from "@/components/brand/ambivio-mark";
 import { DeferredPricing, InspirationGallery, LandingNavigation } from "@/components/landing/landing-interactions";
@@ -20,13 +21,10 @@ export default function HomePage() {
   <header className="landing-header landing-container flex flex-wrap items-center justify-between gap-5 py-6">
     <Link href="/" aria-label="Ambivio, inicio"><AmbivioMark /></Link>
     <div className="order-3 flex w-full justify-center lg:order-none lg:w-auto"><LandingNavigation /></div>
-    <Link href="/login" className="landing-button">Descubrir Ambivio <span aria-hidden="true">↗</span></Link>
+    <Link href="/login" className="landing-button">Descubrir Ambivio <ArrowUpRight size={16} aria-hidden="true" /></Link>
   </header>
   <main id="contenido">
-    <section id="producto" className="landing-hero mx-auto max-w-[1600px]">
-      <h1 className="landing-container landing-hero-title font-heading text-[clamp(3.5rem,8.8vw,9rem)] leading-[1.02] font-medium tracking-[-.055em]">Un espacio.<br/><span className="text-neutral-500">Distintos futuros.</span></h1>
-      <figure className="relative"><div className="relative aspect-[4/5] overflow-hidden bg-neutral-100 md:aspect-[1.8/1]"><Image src="/images/salon.jpg" alt="Salón luminoso con materiales naturales y mobiliario contemporáneo. Fotografía de inspiración." fill priority sizes="100vw" className="object-cover" /></div></figure>
-    </section>
+    <StoneHouseScrollHero />
     <section id="inspiracion" className="landing-container landing-section"><h2 className="landing-title">Del espacio a la propuesta.</h2><InspirationGallery /></section>
     <section id="precios" className="landing-container landing-section"><DeferredPricing><PricingSection3 plans={CREDIT_PACKAGES} /></DeferredPricing></section>
     <section className="landing-container landing-section"><div className="landing-faq"><h2 className="landing-title landing-section-heading text-center">Preguntas frecuentes.</h2><LandingFaq items={faqs} /></div></section>
