@@ -129,9 +129,7 @@
   letter-spacing: -0.04em;
   margin-top: 18px;
 }
-.stone-house + #inspiracion {
-  padding-top: clamp(52px, 8svh, 104px);
-}
+
 @media (max-aspect-ratio: 4/3), (max-width: 767px) {
   .sh-word {
     left: var(--edge);

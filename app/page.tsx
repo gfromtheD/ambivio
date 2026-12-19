@@ -3,7 +3,8 @@ import { StoneHouseScrollHero } from "@/components/ui/stone-house-scroll-hero";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { AmbivioMark } from "@/components/brand/ambivio-mark";
-import { DeferredPricing, InspirationGallery } from "@/components/landing/landing-interactions";
+import { DeferredPricing } from "@/components/landing/landing-interactions";
+import { EditorialColumnShowcase } from "@/components/ui/editorial-column-showcase";
 import { LandingFaq } from "@/components/landing/landing-faq";
 import PricingSection3 from "@/components/ui/pricing-section-3";
 import { CREDIT_PACKAGES } from "@/lib/stripe";
@@ -24,9 +25,9 @@ export default function HomePage() {
   </header>
   <main id="contenido">
     <StoneHouseScrollHero />
-    <section id="inspiracion" className="landing-container landing-section"><h2 className="landing-title">Del espacio a la propuesta.</h2><InspirationGallery /></section>
+    <EditorialColumnShowcase />
     <section id="precios" className="landing-container landing-section"><DeferredPricing><PricingSection3 plans={CREDIT_PACKAGES} /></DeferredPricing></section>
-    <section className="landing-container landing-section"><div className="landing-faq"><h2 className="landing-title landing-section-heading text-center">Preguntas frecuentes.</h2><LandingFaq items={faqs} /></div></section>
+    <section className="landing-container landing-section"><div className="landing-questions"><h2 className="landing-title landing-section-heading text-center">Preguntas frecuentes.</h2><LandingFaq items={faqs} /></div></section>
     <section className="landing-closing">
       <div className="landing-container landing-closing-inner"><h2 className="landing-title">Empieza por un espacio.</h2><Link href="/register" className="landing-button landing-button-light">Crear mi cuenta <span aria-hidden="true">↗</span></Link></div>
     </section>

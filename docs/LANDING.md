@@ -57,3 +57,7 @@ Se unifican anchos y márgenes con landing-container y tokens de sección (64–
 
 ## Portada de vídeo
 El componente components/ui/stone-house-scroll-hero.tsx sustituye la fotografía de portada. La posición de scroll controla el vídeo local de public/videos a 24 fotogramas por segundo. El montaje incorpora fotogramas extra en las escaleras y en el ventanal. Se mantienen los enlaces #producto e #inspiracion. La escena no incluye sonido, botones propios ni una sección de residencia. Con movimiento reducido se muestra el fotograma final. El vídeo es ilustrativo.
+
+## Presentación editorial
+
+Después del hero, EditorialColumnShowcase presenta enfoque, tecnología, historia y diseño en #inspiracion. La galería anterior cede sus máscaras de rectángulos a RectangleReveal, que muestra una imagen por pregunta en LandingFaq. En móvil aparece dentro de la respuesta abierta.

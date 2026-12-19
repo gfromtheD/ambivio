@@ -1,8 +1,6 @@
 "use client";
-import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-const Gallery = dynamic(() => import("@/components/ui/connoisseur-stack-interactor").then(m => m.Component), { loading: () => <div className="min-h-[600px]" /> });
 function DeferredSection({ children, placeholderClassName }: { children: ReactNode; placeholderClassName: string }) {
   const container = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -36,5 +34,4 @@ function DeferredSection({ children, placeholderClassName }: { children: ReactNo
     {!nearViewport ? <div className={savedHeight === null ? placeholderClassName : undefined} style={savedHeight === null ? undefined : { height: savedHeight }} aria-hidden="true" /> : null}
   </div>;
 }
-export function InspirationGallery() { return <DeferredSection placeholderClassName="min-h-[600px]"><Gallery /></DeferredSection>; }
 export function DeferredPricing({ children }: { children: ReactNode }) { return <DeferredSection placeholderClassName="min-h-[1500px] md:min-h-[600px]">{children}</DeferredSection>; }
