@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { ArrowDownRight, Asterisk, X } from "lucide-react";
-import { AmbivioMark } from "@/components/brand/ambivio-mark";
 import "./editorial-column-showcase.css";
 
 export interface ShowcaseSection {
@@ -148,27 +147,11 @@ export function EditorialColumnShowcase() {
         </div>
       ))}
       <div className="ed-chrome">
-        <div className="ed-brand">
-          <AmbivioMark />
-        </div>
-        <p className="ed-tag">
-          Interiorismo virtual
-          <br />
-          para inmobiliarias
-        </p>
         <div className="ed-heading">
           <h2 id="editorial-title">
             Del espacio
             <br />a la propuesta.
           </h2>
-          <button
-            type="button"
-            className="ed-explore"
-            onClick={() => select(next)}
-          >
-            {open ? "Siguiente capítulo" : "Explorar Ambivio"}
-            <ArrowDownRight size={16} aria-hidden />
-          </button>
         </div>
       </div>
       <div
