@@ -88,15 +88,10 @@ function post(time: number, index: number) {
     a[index] + (b[index] - a[index]) * clamp((time - a[0]) / (b[0] - a[0]))
   );
 }
-const words = [
-  ["Luz", "Natural"],
-  ["Textura", "Materiales"],
-  ["Estilo", "Mobiliario"],
-];
+const words = ["Luz", "Textura", "Estilo"];
 const cues = [
   [-1, -0.5, 0.125, 0.17],
   [0.255, 0.28, 0.32, 0.35],
-  [0.385, 0.405, 0.445, 0.475],
   [0.49, 0.51, 0.628, 0.66],
   [0.525, 0.545, 0.628, 0.66],
   [0.56, 0.58, 0.628, 0.66],
@@ -189,15 +184,15 @@ export function StoneHouseScrollHero() {
         const enter = smooth((p - a) / (b - a)),
           exit = smooth((p - c) / (d - c));
         let opacity = enter * (1 - exit);
-        if (i === 3 || i === 4) {
-          const start = i === 3 ? 0.525 : 0.56;
+        if (i === 2 || i === 3) {
+          const start = i === 2 ? 0.525 : 0.56;
           opacity *= 1 - 0.7 * zone(start, start + 0.02, 0.592, 0.607);
         }
         el.style.opacity = String(opacity);
         if (!opacity) return;
         const x =
-          i >= 3 && i <= 5 && !column.matches
-            ? (post(time, i - 2) - posts[5][i - 2]) * Math.max(w, (h * 16) / 9)
+          i >= 2 && i <= 4 && !column.matches
+            ? (post(time, i - 1) - posts[5][i - 1]) * Math.max(w, (h * 16) / 9)
             : 0;
         el.style.transform =
           "translate3d(" + x + "px," + ((1 - enter) * 14 - exit * 8) + "px,0)";
@@ -299,24 +294,18 @@ export function StoneHouseScrollHero() {
           <Lines rows={["Un espacio.", "Distintos futuros."]} />
         </h1>
         <div className="sh-step" data-beat="">
-          <small>01 / Fotografía</small>
           <p>
             <Lines rows={["Empieza con una foto", "de la estancia vacía."]} />
           </p>
         </div>
-        <small className="sh-roof" data-beat="">
-          02 / Elige cómo amueblarla
-        </small>
-        {words.map(([word, label], i) => (
+        {words.map((word, i) => (
           <div className={"sh-word sh-w" + i} key={word} data-beat="">
             <strong>
               <Lines rows={[word]} />
             </strong>
-            <small>{label}</small>
           </div>
         ))}
         <div className="sh-pool" data-beat="">
-          <small>03 / Compara las propuestas</small>
           <p>
             <Lines rows={["¿Qué estilo encaja", "en esta casa?"]} />
           </p>

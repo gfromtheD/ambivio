@@ -52,13 +52,17 @@
   pointer-events: none;
   line-height: 1.04;
 }
+.stone-house [data-beat] {
+  font-family: var(--font-chillax), sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
 .stone-house .sh-first {
   left: var(--edge);
   bottom: 9svh;
   opacity: 1;
-  font:
-    500 clamp(54px, 6.1vw, 112px)/1.01 var(--font-chillax),
-    sans-serif;
+  font-size: clamp(54px, 7vw, 130px);
   letter-spacing: -0.055em;
 }
 .sh-mask {
@@ -70,30 +74,15 @@
 .sh-mask > span {
   display: block;
 }
-.stone-house small {
-  display: block;
-  letter-spacing: 0.15em;
-  font-size: clamp(11px, 0.82vw, 15px);
-  font-weight: 600;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
 .sh-step {
   right: var(--edge);
   top: 26%;
-  width: 32vw;
+  width: 39vw;
 }
 .sh-step p {
-  font-size: clamp(24px, 2.4vw, 47px);
+  font-size: clamp(25px, 3.5vw, 72px);
   letter-spacing: -0.025em;
-  margin-top: 16px;
   line-height: 1.14;
-}
-.sh-roof {
-  left: 50%;
-  translate: -50% 0;
-  top: 6%;
-  text-align: center;
 }
 .sh-word {
   left: calc((100vw - var(--fw)) / 2 + var(--pane) * var(--fw));
@@ -102,12 +91,9 @@
 }
 .sh-word strong {
   font-weight: 450;
-  letter-spacing: 0.015em;
-  font-size: min(3.2vw, 72px);
+  letter-spacing: -0.025em;
+  font-size: min(3.8vw, 82px);
   text-transform: uppercase;
-}
-.sh-word small {
-  margin-top: 12px;
 }
 .sh-w0 {
   --pane: 0.25;
@@ -116,18 +102,14 @@
   --pane: 0.525;
 }
 .sh-w2 {
-  --pane: 0.794;
+  --pane: 0.775;
 }
 .sh-pool {
   left: var(--edge);
   bottom: 8%;
 }
 .sh-pool p {
-  font:
-    400 clamp(44px, 5.4vw, 104px)/1.02 Georgia,
-    serif;
-  letter-spacing: -0.04em;
-  margin-top: 18px;
+  font-size: clamp(44px, 6.2vw, 120px);
 }
 
 @media (max-aspect-ratio: 4/3), (max-width: 767px) {
@@ -137,7 +119,7 @@
     color: inherit;
   }
   .sh-word strong {
-    font-size: clamp(32px, 8vw, 56px);
+    font-size: clamp(32px, 10vw, 64px);
   }
   .sh-w2 {
     bottom: 11svh;
@@ -154,22 +136,22 @@
     height: 620svh;
   }
   .stone-house .sh-first {
-    font-size: clamp(32px, 10.4vw, 64px);
+    font-size: clamp(32px, 11vw, 72px);
   }
   .sh-first,
   .sh-step,
-  .sh-pool,
-  .sh-roof {
+  .sh-pool {
     top: auto;
     bottom: 11svh;
     left: var(--edge);
     right: var(--edge);
     width: auto;
-    translate: none;
-    text-align: left;
+  }
+  .sh-step p {
+    font-size: min(8vw, 50px);
   }
   .sh-pool p {
-    font-size: clamp(32px, 9vw, 54px);
+    font-size: clamp(32px, 9.6vw, 64px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
