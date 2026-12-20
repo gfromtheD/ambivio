@@ -21,7 +21,6 @@
 .ed-photo,
 .ed-columns,
 .ed-back,
-.ed-chrome,
 .ed-photo::after {
   position: absolute;
   inset: 0;
@@ -99,15 +98,6 @@
 .ed-columns button:is(:hover, :focus-visible) {
   color: white;
 }
-.ed-chrome {
-  pointer-events: none;
-  z-index: 6;
-  padding-top: 2.65cqw;
-}
-.ed-chrome > * {
-  padding-left: var(--pad);
-}
-.ed-heading h2,
 .ed-caption h3 {
   font:
     500 4cqw/1.06 var(--font-chillax),
@@ -115,16 +105,12 @@
   letter-spacing: -0.04em;
   text-transform: uppercase;
 }
-.ed-chrome,
 .ed-columns {
   color: white;
   mix-blend-mode: difference;
 }
 .ed-columns button {
   color: inherit;
-}
-.editorial[data-open="true"] .ed-chrome {
-  mix-blend-mode: normal;
 }
 .ed-back {
   z-index: 5;
@@ -242,15 +228,7 @@
     --pad: 5vw;
     height: clamp(600px, 85svh, 820px);
   }
-  .ed-chrome {
-    display: block;
-    padding-top: 26px;
-  }
-  .ed-heading h2 {
-    font-size: clamp(30px, 7vw, 50px);
-  }
   .ed-columns:not([hidden]) {
-    top: 42%;
     grid-template-columns: 1fr 1fr;
   }
   .ed-columns button {
@@ -270,10 +248,10 @@
     --r: 0%;
   }
   .ed-photo[data-state="preview"] {
-    clip-path: inset(42% var(--r) 29% var(--l));
+    clip-path: inset(0 var(--r) 50% var(--l));
   }
   .ed-photo:nth-child(n + 3)[data-state="preview"] {
-    clip-path: inset(71% var(--r) 0 var(--l));
+    clip-path: inset(50% var(--r) 0 var(--l));
   }
   .ed-caption {
     display: block;
@@ -306,9 +284,6 @@
     left: 83%;
     top: 39%;
     width: 12cqw;
-  }
-  .ed-heading h2 {
-    font-size: min(4cqw, 7vh);
   }
 }
 @media (prefers-reduced-motion: reduce) {

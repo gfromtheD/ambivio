@@ -92,7 +92,6 @@ export function EditorialColumnShowcase() {
   }
   return (
     <section
-      id="inspiracion"
       aria-labelledby="editorial-title"
       className="editorial"
       data-open={open}
@@ -146,14 +145,6 @@ export function EditorialColumnShowcase() {
           />
         </div>
       ))}
-      <div className="ed-chrome">
-        <div className="ed-heading">
-          <h2 id="editorial-title">
-            Del espacio
-            <br />a la propuesta.
-          </h2>
-        </div>
-      </div>
       <div
         className="ed-columns"
         hidden={open}

@@ -22,7 +22,12 @@ export default function HomePage() {
   </header>
   <main id="contenido">
     <StoneHouseScrollHero />
-    <EditorialColumnShowcase />
+    <div id="inspiracion" className="landing-section pt-[var(--landing-section-gap)]">
+      <div className="landing-container">
+        <h2 id="editorial-title" className="landing-title landing-section-heading text-center">Del espacio a la propuesta.</h2>
+      </div>
+      <EditorialColumnShowcase />
+    </div>
     <section className="landing-container landing-section"><div className="landing-questions"><h2 className="landing-title landing-section-heading text-center">Preguntas frecuentes.</h2><LandingFaq items={faqs} /></div></section>
     <section className="landing-closing">
       <div className="landing-container landing-closing-inner"><h2 className="landing-title">Empieza por un espacio.</h2><Link href="/register" className="landing-button landing-button-light">Crear mi cuenta <span aria-hidden="true">↗</span></Link></div>
