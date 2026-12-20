@@ -2,8 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { useReducedMotion } from "framer-motion";
-import { ArrowDownRight, Asterisk, X } from "lucide-react";
+import { ArrowDownRight, X } from "lucide-react";
 import "./editorial-column-showcase.css";
 
 export interface ShowcaseSection {
@@ -61,10 +60,8 @@ export function EditorialColumnShowcase() {
   const [active, setActive] = useState<number | null>(null);
   const [hover, setHover] = useState<number | null>(null);
   const [leaving, setLeaving] = useState<number | null>(null);
-  const cursor = useRef<HTMLSpanElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const closeButton = useRef<HTMLButtonElement>(null);
-  const reduce = useReducedMotion();
   const open = active !== null;
   const item = active === null ? null : sections[active];
   const next = ((active ?? -1) + 1) % sections.length;
@@ -104,22 +101,7 @@ export function EditorialColumnShowcase() {
         else return;
         e.preventDefault();
       }}
-      onPointerLeave={() => {
-        preview(null);
-        if (cursor.current) cursor.current.hidden = true;
-      }}
-      onPointerMove={(e) => {
-        const el = cursor.current;
-        if (!el || reduce || e.pointerType !== "mouse") return;
-        const rect = e.currentTarget.getBoundingClientRect();
-        el.hidden = false;
-        el.style.transform =
-          "translate3d(" +
-          (e.clientX - rect.left) +
-          "px," +
-          (e.clientY - rect.top) +
-          "px,0) translate(-50%, -50%)";
-      }}
+      onPointerLeave={() => preview(null)}
     >
       {sections.map((s, i) => (
         <div
@@ -227,9 +209,6 @@ export function EditorialColumnShowcase() {
           </button>
         </>
       )}
-      <span ref={cursor} hidden aria-hidden="true" className="ed-pointer">
-        <Asterisk strokeWidth={3} />
-      </span>
     </section>
   );
 }

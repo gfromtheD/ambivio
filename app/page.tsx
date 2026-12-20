@@ -22,9 +22,9 @@ export default function HomePage() {
   </header>
   <main id="contenido">
     <StoneHouseScrollHero />
-    <div id="inspiracion" className="landing-section pt-[var(--landing-section-gap)]">
+    <div id="inspiracion" className="landing-showcase">
       <div className="landing-container">
-        <h2 id="editorial-title" className="landing-title landing-section-heading text-center -translate-y-[clamp(12px,1.5vw,24px)]">Del espacio a la propuesta.</h2>
+        <h2 id="editorial-title" className="landing-title landing-section-heading text-center">Del espacio a la propuesta.</h2>
       </div>
       <EditorialColumnShowcase />
     </div>
